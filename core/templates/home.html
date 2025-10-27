@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<header id="home" 
+  style="background:#000; color:#fff; text-align:center; padding:100px 20px; display:flex; align-items:center; justify-content:center; min-height:100vh; overflow:hidden;">
+  <div style="max-width:800px; margin:0 auto;">
+    
+    <div id="badge" style="background:#111; color:#f5c518; display:inline-block; padding:6px 14px; border-radius:20px; font-size:14px; margin-bottom:20px; opacity:0; transform:translateY(20px); transition:all 0.8s ease;">
+      Proven playbooks • 100% placement assurance
+    </div>
+
+    <h1 id="headline" style="font-size:42px; font-weight:700; margin-bottom:20px; min-height:60px; color:#fff;"></h1>
+
+    <p id="subtext" style="font-size:18px; color:#ccc; margin-bottom:30px; line-height:1.6; opacity:0; transform:translateY(20px); transition:all 1s ease;">
+      We train teams, place talent, and design revenue systems for entrepreneurs,
+      freshers, and growing companies. Scripts, cadences, and strategy—delivered.
+    </p>
+
+    <div id="buttons" style="margin-bottom:25px; opacity:0; transform:translateY(20px); transition:all 1s ease;">
+      <a href="#contact" class="cta-btn" style="background:#f5c518; color:#000; padding:12px 24px; border-radius:8px; font-weight:600; margin-right:10px; text-decoration:none; display:inline-block;">
+        Book Your Free Consultation →
+      </a>
+      <a href="#programs" class="cta-btn" style="background:#222; color:#fff; padding:12px 24px; border-radius:8px; font-weight:600; text-decoration:none; display:inline-block;">
+        Explore Programs
+      </a>
+    </div>
+
+    <div id="trust" style="color:#aaa; font-size:15px; opacity:0; transform:translateY(20px); transition:all 1s ease;">
+      <div style="margin-bottom:5px;">★ Trusted by 200+ entrepreneurs</div>
+      <div>12,000+ LinkedIn network</div>
+    </div>
+  </div>
+
+  <script>
+    // Typewriter effect for headline
+    const text = "Build a hunter-class sales engine.";
+    const headline = document.getElementById("headline");
+    let index = 0;
+
+    function typeWriter() {
+      if (index < text.length) {
+        headline.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 28); // typing speed
+      }
+    }
+
+    // Reveal animations on load
+    window.addEventListener("load", () => {
+      setTimeout(typeWriter, 500);
+      setTimeout(() => {
+        document.getElementById("badge").style.opacity = "1";
+        document.getElementById("badge").style.transform = "translateY(0)";
+      }, 200);
+      setTimeout(() => {
+        document.getElementById("subtext").style.opacity = "1";
+        document.getElementById("subtext").style.transform = "translateY(0)";
+      }, 1500);
+      setTimeout(() => {
+        document.getElementById("buttons").style.opacity = "1";
+        document.getElementById("buttons").style.transform = "translateY(0)";
+      }, 1800);
+      setTimeout(() => {
+        document.getElementById("trust").style.opacity = "1";
+        document.getElementById("trust").style.transform = "translateY(0)";
+      }, 2200);
+    });
+
+    // Floating effect for buttons
+    document.querySelectorAll(".cta-btn").forEach(btn => {
+      btn.addEventListener("mouseover", () => {
+        btn.style.transform = "translateY(-5px)";
+        btn.style.transition = "transform 0.3s ease";
+      });
+      btn.addEventListener("mouseout", () => {
+        btn.style.transform = "translateY(0)";
+      });
+    });
+  </script>
+
+  <style>
+    @media (max-width:768px){
+      #headline { font-size:28px; }
+      #subtext { font-size:16px; }
+    }
+  </style>
+</header>
+
+
+<section class="carousel-section">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Highlights</div>
+      <h2 class="title">What it looks like in action</h2>
+    </div>
+    <div class="carousel" data-autoplay="true" data-interval="4000">
+      <div class="carousel-track">
+        {% for s in slides %}
+          <div class="slide">
+            <img src="{{ s.image.url }}" {% comment %}alt="{{ s.alt_text }}"{% endcomment %}/>
+            {% comment %} <h1 class="display-3 fw-bold text-white mb-4">Leadership Development</h1> {% endcomment %}
+
+            {% comment %} {% if s.caption %}<div class="caption">{{ s.caption }}</div>{% endif %} {% endcomment %}
+          </div>
+        {% empty %}
+          <div class="slide placeholder"><div>No slides yet. Upload in Admin → Carousel Images.</div></div>
+        {% endfor %}
+      </div>
+      <button class="nav prev" aria-label="Previous">‹</button>
+      <button class="nav next" aria-label="Next">›</button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="section">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Signature Programs</div>
+      <h2 class="title">Choose your track</h2>
+      <p class="subtitle">Pick the path that matches your current stage.</p>
+    </div>
+    <div class="grid grid-3">
+      {% for p in programs %}
+        <div class="card">
+          <div class="tag">{{ p.tag }}</div>
+          <h3>{{ p.title }}</h3>
+          <ul class="list">
+            {% for pt in p.points %}
+              <li>✓ {{ pt }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section alt">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">What we do</div>
+      <h2 class="title">Systems that turn effort into results</h2>
+      <p class="subtitle">From zero-to-one to scale, we install the habits and tools that create consistent revenue.</p>
+    </div>
+    <div class="stats-grid">
+      {% for f in features %}
+        <div class="stat">
+          <div class="tag">{{ f.title }}</div>  
+          <p class="list">{{ f.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="results" class="section">
+  <div class="container">
+    <div class="heading">
+      <div class="eyebrow">Proof</div>
+      <h2 class="title">Outcomes over opinions</h2>
+      <p class="subtitle">Wins from the field—not theory.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat"><div class="num">200+</div><div class="lbl">Entrepreneurs coached</div></div>
+      <div class="stat"><div class="num">6.8×</div><div class="lbl">Avg. pipeline lift</div></div>
+      <div class="stat"><div class="num">100%</div><div class="lbl">Placement assurance</div></div>
+      <div class="stat"><div class="num">120+</div><div class="lbl">Team trainings</div></div>
+    </div>
+
+    <div class="grid grid-3" style="margin-top:16px">
+      {% for t in testimonials %}
+        <div class="card">
+          <h3 class="quote">“{{ t.quote }}”</h3>
+          <p class="muted">— {{ t.name }}{% if t.role %}, {{ t.role }}{% endif %}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+
+<section id="contact" class="section">
+  <div class="container contact-wrap">
+    <div>
+      <div class="card">
+        <p><strong>Phone:</strong> {{ SITE.phone|default:'+91 • Available on request' }}</p>
+        <p><strong>Email:</strong> {{ SITE.email|default:'hello@tzahu.com' }}</p>
+        <p><strong>Location:</strong> {{ SITE.location|default:'Kochi • Kerala • India' }}</p>
+
+        <div class="social-buttons">
+  {% if SITE.instagram_url %}
+    <a href="{{ SITE.instagram_url }}" target="_blank" class="social-btn instagram">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+  {% else %}
+    <a href="https://instagram.com/tza.hu" target="_blank" class="social-btn instagram">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+  {% endif %}
+
+  {% if SITE.linkedin_url %}
+    <a href="{{ SITE.linkedin_url }}" target="_blank" class="social-btn linkedin">
+      <i class="fab fa-linkedin"></i> LinkedIn
+    </a>
+  {% else %}
+    <a href="https://linkedin.com/company/tzahu" target="_blank" class="social-btn linkedin">
+      <i class="fab fa-linkedin"></i> LinkedIn
+    </a>
+  {% endif %}
+</div>
+    
+      </div>
+    </div>
+    <form class="card" method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="cta" type="submit">Request Callback</button>
+      {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+    </form>
+  </div>
+</section>
+
+
+<style>
+.social-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  background: #111;
+  border: 1px solid rgba(245, 197, 24, 0.4);
+}
+
+.social-btn i {
+  font-size: 1rem;
+}
+
+.social-btn.instagram:hover {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.social-btn.linkedin:hover {
+  background: #0077b5;
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+</style>
+
+
+
+{% endblock %}
